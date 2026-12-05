@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中文练习 · Китайский язык — интерактивные упражнения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7EDE2;
+  --ink:#563E79;
+  --coral:#F5CAC3;
+  --salmon:#F28482;
+  --sage:#84A59D;
+  --sage-deep:#5f837b;
+  --gold:#FFCE80;
+  --card:#fffaf3;
+  --line:#e8d9c8;
+  --wrong:#d95f5d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope','PingFang SC','Microsoft YaHei',sans-serif;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");
+  min-height:100dvh;
+  line-height:1.6;
+}
+.zh-display{font-family:'ZCOOL KuaiLe','PingFang SC','Microsoft YaHei',sans-serif;font-weight:400}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sage);outline-offset:2px;border-radius:8px}
+
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{padding:36px 0 8px;text-align:center}
+.logo-badge{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 22px;font-size:15px;letter-spacing:1px}
+.logo-badge b{font-family:'ZCOOL KuaiLe',sans-serif;font-size:19px;letter-spacing:4px}
+header h1{font-size:clamp(22px,4.5vw,32px);font-weight:800;margin-top:18px}
+header p{color:var(--ink);opacity:.75;max-width:520px;margin:8px auto 0;font-size:15px}
+
+/* tabs */
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:28px 0 8px}
+.tab-btn{
+  border:2px solid var(--ink);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;
+  transition:transform .18s ease, background .18s ease, color .18s ease;
+  min-height:44px;
+}
+.tab-btn:hover{transform:translateY(-2px)}
+.tab-btn.active{background:var(--ink);color:var(--paper)}
+.tab-btn .lvl{display:inline-block;background:var(--gold);color:var(--ink);border-radius:6px;padding:1px 7px;font-size:11px;margin-right:6px;vertical-align:1px}
+.tab-btn.active .lvl{background:var(--paper)}
+
+/* lesson hero */
+.panel{display:none;padding-top:20px}
+.panel.active{display:block}
+.lesson-hero{
+  background:var(--card);border:2px solid var(--line);border-radius:28px;
+  padding:32px 28px;text-align:center;position:relative;overflow:hidden;
+}
+.lesson-hero .hsk-pill{position:absolute;top:16px;right:16px;background:var(--sage);color:#fff;border-radius:999px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:1px}
+.lesson-hero h2{font-family:'ZCOOL KuaiLe','PingFang SC','Microsoft YaHei',sans-serif;font-size:clamp(28px,6vw,44px);line-height:1.25}
+.lesson-hero .pinyin{color:var(--salmon);font-weight:700;font-size:clamp(15px,3vw,19px);margin-top:6px;letter-spacing:.5px}
+.lesson-hero .ru{opacity:.8;font-size:16px;margin-top:8px;max-width:560px;margin-left:auto;margin-right:auto}
+
+/* vocab details */
+details.vocab{margin:16px 0 0;background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+details.vocab summary{
+  list-style:none;cursor:pointer;padding:16px 22px;font-weight:800;font-size:15px;
+  display:flex;align-items:center;gap:10px;min-height:44px;user-select:none;
+}
+details.vocab summary::-webkit-details-marker{display:none}
+details.vocab summary::after{content:'▾';margin-left:auto;color:var(--sage-deep);transition:transform .2s}
+details.vocab[open] summary::after{transform:rotate(180deg)}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;padding:0 22px 20px}
+.vocab-item{
+  display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);
+  border-radius:14px;padding:8px 12px;
+}
+.vocab-item .zh-w{font-family:'ZCOOL KuaiLe','PingFang SC',sans-serif;font-size:20px;min-width:64px}
+.vocab-item .py{font-size:12px;opacity:.6}
+.vocab-item .ru-w{font-size:13px;margin-left:auto;text-align:right;max-width:45%}
+.speak-btn{
+  flex:none;width:32px;height:32px;border-radius:50%;border:none;background:var(--coral);
+  color:var(--ink);display:grid;place-items:center;transition:transform .15s ease, background .15s;
+}
+.speak-btn:hover{transform:scale(1.12);background:var(--salmon);color:#fff}
+.speak-btn svg{width:15px;height:15px;fill:currentColor}
+
+/* exercise cards */
+.ex-card{
+  background:var(--card);border:2px solid var(--line);border-radius:24px;
+  padding:26px 24px;margin-top:22px;
+}
+.ex-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.ex-num{
+  flex:none;width:44px;height:44px;border-radius:14px;background:var(--ink);color:var(--paper);
+  display:grid;place-items:center;font-weight:800;font-size:18px;
+}
+.ex-head h3{font-size:19px;font-weight:800}
+.ex-head .sub{font-size:13px;opacity:.7;margin-top:2px}
+.ex-head .best{margin-left:auto;font-size:12px;font-weight:800;background:var(--gold);border-radius:999px;padding:4px 12px;align-self:center}
+.best:empty{display:none}
+
+.progress{height:8px;background:var(--line);border-radius:99px;margin:18px 0 20px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--sage);border-radius:99px;transition:width .3s ease}
+
+.q-text{font-size:clamp(17px,3.4vw,21px);font-weight:700;margin-bottom:4px;line-height:1.7}
+.q-text .zh{font-family:'ZCOOL KuaiLe','PingFang SC',sans-serif}
+.q-ru{font-size:14px;opacity:.7;margin-bottom:18px}
+.q-head{display:flex;align-items:center;gap:10px}
+.q-head .speak-btn{width:38px;height:38px}
+
+.options{display:grid;gap:10px}
+.opt{
+  text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;
+  padding:13px 18px;font-size:16px;font-weight:600;color:var(--ink);
+  transition:border-color .15s, background .15s, transform .15s;min-height:48px;
+}
+.opt:hover:not(:disabled){border-color:var(--sage);transform:translateX(4px)}
+.opt .zh{font-family:'ZCOOL KuaiLe','PingFang SC',sans-serif}
+.opt.correct{border-color:var(--sage-deep);background:#e2ede9}
+.opt.wrong{border-color:var(--wrong);background:#fbe4e3}
+.opt:disabled{cursor:default;opacity:.85}
+
+/* order tiles */
+.tiles,.slots{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
+.slots{border:2px dashed var(--sage);border-radius:16px;padding:10px;margin-bottom:14px;background:#fdf7ee}
+.slots .placeholder{align-self:center;opacity:.4;font-size:14px;padding:0 8px}
+.tile{
+  border:2px solid var(--ink);background:var(--paper);border-radius:12px;
+  padding:8px 16px;font-size:19px;font-family:'ZCOOL KuaiLe','PingFang SC',sans-serif;
+  transition:transform .15s, background .15s;min-height:44px;
+}
+.tile:hover{transform:translateY(-2px)}
+.tile.in-slot{background:var(--coral);border-color:var(--salmon)}
+.feedback{min-height:26px;font-weight:700;font-size:15px;margin:14px 0 4px}
+.feedback.ok{color:var(--sage-deep)}
+.feedback.bad{color:var(--wrong)}
+.feedback .why{display:block;font-weight:500;font-size:13px;opacity:.75;margin-top:2px}
+
+.actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.btn{
+  border:none;border-radius:999px;padding:12px 26px;font-size:15px;font-weight:800;
+  min-height:48px;transition:transform .15s, box-shadow .15s;background:var(--ink);color:var(--paper);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(86,62,121,.25)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.sage{background:var(--sage-deep)}
+.btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+
+.result{text-align:center;padding:12px 0 4px}
+.result .score{font-size:46px;font-weight:800;font-family:'ZCOOL KuaiLe',sans-serif}
+.result .msg{font-size:16px;margin-top:4px}
+
+footer{text-align:center;padding:36px 20px 28px;font-size:13px;opacity:.7}
+footer a{color:var(--ink);font-weight:700}
+
+@media (max-width:480px){
+  .vocab-item .ru-w{max-width:100%;text-align:left;margin-left:0}
+  .ex-card{padding:20px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="logo-badge"><b>中文练习</b> · zhōngwén liànxí</span>
+    <h1>Интерактивные упражнения по китайскому</h1>
+    <p>Три урока, три вкладки. Слушай произношение, собирай предложения, проверяй себя. Прогресс сохраняется в браузере.</p>
+  </div>
+</header>
+
+<nav class="tabs wrap" role="tablist" aria-label="Уроки">
+  <button class="tab-btn active" role="tab" aria-selected="true" data-tab="hsk1"><span class="lvl">HSK 1</span>今天晚上做什么</button>
+  <button class="tab-btn" role="tab" aria-selected="false" data-tab="hsk23"><span class="lvl">HSK 2–3</span>第一次见面</button>
+  <button class="tab-btn" role="tab" aria-selected="false" data-tab="hsk45"><span class="lvl">HSK 4–5</span>父母与婚姻</button>
+</nav>
+
+<main class="wrap" id="main"><!-- panels injected by JS --></main>
+
+<footer>
+  Сделано для занятий китайским · 中文练习
+</footer>
+
+<script>
+/* ================= DATA ================= */
+const LESSONS = {
+hsk1: {
+  hero: {
+    zh: '今天晚上做什么？', py: 'Jīntiān wǎnshang zuò shénme?',
+    ru: 'Что будем делать сегодня вечером? Урок HSK 1: научиться приглашать друга, спросить, свободен ли он, договориться о времени встречи.', hsk: 'HSK 1'
+  },
+  vocab: [
+    ['今天','jīntiān','сегодня'],['晚上','wǎnshang','вечером'],['明天','míngtiān','завтра'],
+    ['星期六','xīngqīliù','суббота'],['有空','yǒu kòng','быть свободным'],['忙','máng','занятый'],
+    ['朋友','péngyou','друг'],['一起','yìqǐ','вместе'],['看电影','kàn diànyǐng','смотреть кино'],
+    ['吃饭','chī fàn','есть / ужинать'],['喝茶','hē chá','пить чай'],['去','qù','идти / ехать'],
+    ['想','xiǎng','хотеть'],['可以','kěyǐ','можно'],['几点','jǐ diǎn','во сколько'],['见','jiàn','встретиться']
+  ],
+  exercises: [
+    { id:'hsk1-words', title:'Слова урока', sub:'Выбери правильный перевод',
+      type:'mcq', questions:[
+      { q:'<span class="zh">有空</span>', py:'yǒu kòng', speak:'有空', ru:'Как переводится это слово?', options:['быть свободным','смотреть кино','завтра','пить чай'], answer:0 },
+      { q:'<span class="zh">一起</span>', py:'yìqǐ', speak:'一起', ru:'Как переводится это слово?', options:['вместе','вечером','очень','можно'], answer:0 },
+      { q:'<span class="zh">几点</span>', py:'jǐ diǎn', speak:'几点', ru:'Как переводится это слово?', options:['во сколько','который час','сколько денег','суббота'], answer:0 },
+      { q:'<span class="zh">见</span>', py:'jiàn', speak:'见', ru:'Как переводится этот иероглиф?', options:['встретиться','увидеть','говорить','идти'], answer:0 },
+      { q:'<span class="zh">想</span>', py:'xiǎng', speak:'想', ru:'Как переводится этот иероглиф?', options:['хотеть','думать о еде','уметь','любить'], answer:0 },
+      { q:'<span class="zh">忙</span>', py:'máng', speak:'忙', ru:'Как переводится этот иероглиф?', options:['занятый','грустный','радостный','быстрый'], answer:0 },
+      { q:'<span class="zh">喝茶</span>', py:'hē chá', speak:'喝茶', ru:'Как переводится это слово?', options:['пить чай','есть рис','пить кофе','готовить чай'], answer:0 },
+      { q:'<span class="zh">星期六</span>', py:'xīngqīliù', speak:'星期六', ru:'Как переводится это слово?', options:['суббота','воскресенье','шесть недель','шестой день'], answer:0 }
+    ]},
+    { id:'hsk1-order', title:'Собери предложение', sub:'Нажимай на иероглифы в правильном порядке, затем «Проверить»',
+      type:'order', questions:[
+      { speak:'你今天晚上有空吗？', ru:'«Ты свободен сегодня вечером?»', tiles:['你','今天','晚上','有空','吗'], answer:['你','今天','晚上','有空','吗'] },
+      { speak:'我们一起去看电影吧！', ru:'«Давай вместе сходим в кино!»', tiles:['我们','一起','去','看','电影','吧'], answer:['我们','一起','去','看','电影','吧'] },
+      { speak:'明天七点见！', ru:'«Увидимся завтра в семь!»', tiles:['七点','明天','见'], answer:['明天','七点','见'] },
+      { speak:'我明天有空。', ru:'«Завтра я свободен»', tiles:['我','有空','明天'], answer:['我','明天','有空'] }
+    ]},
+    { id:'hsk1-dialog', title:'Вставь пропуск в диалог', sub:'Приглашение в кино — выбери подходящее слово',
+      type:'mcq', questions:[
+      { q:'A：你今天晚上<em>___</em>吗？', speak:'你今天晚上有空吗？', ru:'«Ты свободен сегодня вечером?»', options:['有空','很忙','几点','去'], answer:0, why:'有空 — «быть свободным»' },
+      { q:'B：<em>___</em>！几点？', speak:'好啊！几点？', ru:'«Отлично! Во сколько?»', options:['好啊','明天','喝茶','一起'], answer:0, why:'好啊 — «отлично, согласен»' },
+      { q:'A：我们一起<em>___</em>吧！', speak:'我们一起去看电影吧！', ru:'«Давай вместе сходим…!»', options:['去看电影','吃饭很忙','七点见','有空啊'], answer:0, why:'去看电影 — «сходить в кино»' },
+      { q:'B：<em>___</em>见！', speak:'七点见！', ru:'«Увидимся в семь!»', options:['七点','今天','一起','可以'], answer:0, why:'七点 — «в семь часов»' }
+    ]}
+  ]
+},
+
+hsk23: {
+  hero: {
+    zh: '第一次见面：怎么找到对方？', py: 'Dì yī cì jiànmiàn: zěnme zhǎodào duìfāng?',
+    ru: 'Первая встреча: как узнать и найти друг друга? Урок HSK 2–3: описание внешности, грамматика 看起来 / 应该 / 疑问代词的非疑问用法.', hsk: 'HSK 2–3'
+  },
+  vocab: [
+    ['接','jiē','встречать; забирать'],['行李','xíngli','багаж'],['箱子','xiāngzi','чемодан; ящик'],
+    ['护照','hùzhào','паспорт'],['柜台','guìtái','стойка; прилавок'],['应该','yīnggāi','следует; должно быть'],
+    ['中间','zhōngjiān','посередине'],['短','duǎn','короткий'],['年轻','niánqīng','молодой'],['照片','zhàopiàn','фотография']
+  ],
+  exercises: [
+    { id:'hsk23-words', title:'Слова урока', sub:'Выбери правильный перевод',
+      type:'mcq', questions:[
+      { q:'<span class="zh">行李</span>', py:'xíngli', speak:'行李', ru:'Как переводится это слово?', options:['багаж','чемодан','паспорт','стойка'], answer:0 },
+      { q:'<span class="zh">箱子</span>', py:'xiāngzi', speak:'箱子', ru:'Как переводится это слово?', options:['чемодан','коробка с вещами','рюкзак','кошелёк'], answer:0 },
+      { q:'<span class="zh">护照</span>', py:'hùzhào', speak:'护照', ru:'Как переводится это слово?', options:['паспорт','билет','виза','фотография'], answer:0 },
+      { q:'<span class="zh">柜台</span>', py:'guìtái', speak:'柜台', ru:'Как переводится это слово?', options:['стойка; прилавок','багажная лента','выход','таможня'], answer:0 },
+      { q:'<span class="zh">应该</span>', py:'yīnggāi', speak:'应该', ru:'Как переводится это слово?', options:['следует; должно быть','можно','нельзя','надоело'], answer:0 },
+      { q:'<span class="zh">中间</span>', py:'zhōngjiān', speak:'中间', ru:'Как переводится это слово?', options:['середина; посередине','наверху','снаружи','внутри'], answer:0 },
+      { q:'<span class="zh">短</span>', py:'duǎn', speak:'短', ru:'Как переводится этот иероглиф?', options:['короткий','длинный','молодой','быстрый'], answer:0 },
+      { q:'<span class="zh">年轻</span>', py:'niánqīng', speak:'年轻', ru:'Как переводится это слово?', options:['молодой','старый','слабый','сильный'], answer:0 }
+    ]},
+    { id:'hsk23-grammar', title:'Грамматика урока', sub:'Выбери слово, которое подходит в пропуск',
+      type:'mcq', questions:[
+      { q:'他看<em>___</em>很年轻。', speak:'他看起来很年轻。', ru:'«Он выглядит молодо»', options:['起来','见过','着了','完了'], answer:0, why:'看起来 + 形容词 — «выглядеть + прилагательное»' },
+      { q:'你想坐<em>___</em>都可以。', speak:'你想坐哪儿都可以。', ru:'«Ты можешь сесть где угодно»', options:['哪儿','什么','谁','怎么'], answer:0, why:'哪儿…都可以 — «где угодно»' },
+      { q:'我找了很久，<em>___</em>都没找到他。', speak:'我找了很久，哪儿都没找到他。', ru:'«Я долго искал, но нигде его не нашёл»', options:['哪儿','什么','谁','为什么'], answer:0, why:'哪儿都没… — «нигде не…»' },
+      { q:'你应该先去柜台问一<em>___</em>。', speak:'你应该先去柜台问一下。', ru:'«Сначала тебе стоит спросить на стойке»', options:['下','个','次','年'], answer:0, why:'问一下 — «спросить (немного, вежливо)»' },
+      { q:'飞机<em>___</em>已经到了。', speak:'飞机应该已经到了。', ru:'«Самолёт, вероятно, уже прилетел»', options:['应该','可以','能','想'], answer:0, why:'应该 — предположение «вероятно, должно быть»' },
+      { q:'这个问题<em>___</em>都知道。', speak:'这个问题谁都知道。', ru:'«Все знают ответ на этот вопрос»', options:['谁','什么','哪儿','几'], answer:0, why:'谁…都 — «все, кто угодно»' }
+    ]},
+    { id:'hsk23-dialog', title:'Ситуация: на вокзале', sub:'Дополни диалог подходящими словами',
+      type:'mcq', questions:[
+      { q:'A：你在哪儿？我<em>___</em>都找不到你。', speak:'你在哪儿？我哪儿都找不到你。', ru:'«Где ты? Я нигде не могу тебя найти»', options:['哪儿都','哪儿也','什么','谁'], answer:0, why:'哪儿都(找)不到 — «нигде не найти»' },
+      { q:'B：我在大厅的<em>___</em>，旁边有咖啡店。', speak:'我在大厅的中间，旁边有咖啡店。', ru:'«Я в середине зала, рядом кофейня»', options:['中间','护照','箱子','照片'], answer:0, why:'中间 — «середина»' },
+      { q:'B：我穿红衣服，<em>___</em>一个黑色的箱子。', speak:'我穿红衣服，拿着一个黑色的箱子。', ru:'«Я в красном, держу чёрный чемодан»', options:['拿着','接着','接着看','接着找'], answer:0, why:'拿着 — «держать в руках»' },
+      { q:'A：那个人看上去很<em>___</em>，是你吗？', speak:'那个人看上去很年轻，是你吗？', ru:'«Тот человек выглядит молодо — это ты?»', options:['年轻','短','接','应该'], answer:0, why:'很年轻 — «выглядит молодо»' }
+    ]}
+  ]
+},
+
+hsk45: {
+  hero: {
+    zh: '父母应不应该干涉子女的婚姻选择？', py: 'Fùmǔ yīng bù yīnggāi gānshè zǐnǚ de hūnyīn xuǎnzé?',
+    ru: 'Должны ли родители вмешиваться в выбор супруга детьми? Урок-дискуссия HSK 4–5: лексика темы «семья и брак», идиомы, границы между советом и вмешательством.', hsk: 'HSK 4–5'
+  },
+  vocab: [
+    ['婚姻','hūnyīn','брак'],['子女','zǐnǚ','дети; сыновья и дочери'],['干涉','gānshè','вмешиваться'],['选择','xuǎnzé','выбор; выбирать'],
+    ['伴侣','bànlǚ','партнёр; спутник жизни'],['意见','yìjiàn','мнение; совет'],['尊重','zūnzhòng','уважать'],['自主','zìzhǔ','самостоятельность'],
+    ['独立','dúlì','независимость'],['经验','jīngyàn','опыт'],['担心','dānxīn','беспокоиться'],['信任','xìnrèn','доверие; доверять'],
+    ['条件','tiáojiàn','условия; требования'],['性格','xìnggé','характер'],['收入','shōurù','доход'],['幸福','xìngfú','счастье'],
+    ['冲突','chōngtū','конфликт'],['妥协','tuǒxié','компромисс'],['责任','zérèn','ответственность'],['界限','jièxiàn','граница; предел']
+  ],
+  exercises: [
+    { id:'hsk45-words', title:'Слова урока', sub:'Выбери правильный перевод',
+      type:'mcq', questions:[
+      { q:'<span class="zh">干涉</span>', py:'gānshè', speak:'干涉', ru:'Как переводится это слово?', options:['вмешиваться','уважать','доверять','выбирать'], answer:0 },
+      { q:'<span class="zh">伴侣</span>', py:'bànlǚ', speak:'伴侣', ru:'Как переводится это слово?', options:['партнёр; спутник жизни','коллега','сосед','родственник'], answer:0 },
+      { q:'<span class="zh">自主</span>', py:'zìzhǔ', speak:'自主', ru:'Как переводится это слово?', options:['самостоятельность','независимость','уверенность','ответственность'], answer:0 },
+      { q:'<span class="zh">信任</span>', py:'xìnrèn', speak:'信任', ru:'Как переводится это слово?', options:['доверие','опыт','мнение','выбор'], answer:0 },
+      { q:'<span class="zh">妥协</span>', py:'tuǒxié', speak:'妥协', ru:'Как переводится это слово?', options:['компромисс; уступка','конфликт','счастье','граница'], answer:0 },
+      { q:'<span class="zh">界限</span>', py:'jièxiàn', speak:'界限', ru:'Как переводится это слово?', options:['граница; предел','условия','доход','характер'], answer:0 },
+      { q:'<span class="zh">担心</span>', py:'dānxīn', speak:'担心', ru:'Как переводится это слово?', options:['беспокоиться','радоваться','надеяться','сожалеть'], answer:0 },
+      { q:'<span class="zh">收入</span>', py:'shōurù', speak:'收入', ru:'Как переводится это слово?', options:['доход','расход','долг','налог'], answer:0 },
+      { q:'<span class="zh">尊重</span>', py:'zūnzhòng', speak:'尊重', ru:'Как переводится это слово?', options:['уважать','починять','повторять','сравнивать'], answer:0 },
+      { q:'<span class="zh">性格</span>', py:'xìnggé', speak:'性格', ru:'Как переводится это слово?', options:['характер','личность','поведение','настроение'], answer:0 }
+    ]},
+    { id:'hsk45-idioms', title:'Идиомы и устойчивые выражения', sub:'Выбери значение выражения',
+      type:'mcq', questions:[
+      { q:'<span class="zh">一见钟情</span>', py:'yí jiàn zhōng qíng', speak:'一见钟情', ru:'Что означает это выражение?', options:['влюбиться с первого взгляда','встретиться дважды','долго думать','полюбить за деньги'], answer:0 },
+      { q:'<span class="zh">门当户对</span>', py:'mén dāng hù duì', speak:'门当户对', ru:'Что означает это выражение?', options:['соответствие семей по положению','соседи по дверям','равные двери','богатый дом'], answer:0 },
+      { q:'<span class="zh">各退一步</span>', py:'gè tuì yí bù', speak:'各退一步', ru:'Что означает это выражение?', options:['каждой стороне немного уступить','отступить от темы','вернуться домой','уйти по-английски'], answer:0 },
+      { q:'<span class="zh">强扭的瓜不甜</span>', py:'qiáng niǔ de guā bù tián', speak:'强扭的瓜不甜', ru:'Что означает это выражение?', options:['навязанное счастье не бывает счастливым','арбуз не сладкий','сила не важна','сладкое нельзя заставлять'], answer:0 },
+      { q:'<span class="zh">当局者迷</span>', py:'dāng jú zhě mí', speak:'当局者迷', ru:'Что означает это выражение?', options:['участнику ситуации трудно видеть её ясно','игрок заблудился','начальник в замешательстве','шахматная партия'], answer:0 },
+      { q:'<span class="zh">过来人</span>', py:'guòláirén', speak:'过来人', ru:'Что означает это слово?', options:['человек с жизненным опытом','прохожий','приезжий','предок'], answer:0 }
+    ]},
+    { id:'hsk45-phrases', title:'Фразы для дискуссии', sub:'Выбери слово, которое подходит в пропуск',
+      type:'mcq', questions:[
+      { q:'父母可以给孩子<em>___</em>，但不应该替他们做决定。', speak:'父母可以给孩子提出建议，但不应该替他们做决定。', ru:'«Родители могут давать советы, но не должны решать за детей»', options:['提出建议','做出干涉','得到支持','承受压力'], answer:0, why:'提出建议 — «высказать совет»' },
+      { q:'孩子长大了，父母应该尊重他们的<em>___</em>选择。', speak:'孩子长大了，父母应该尊重他们的个人选择。', ru:'«Взрослым детям родители должны уважать личный выбор»', options:['个人','幸福','经济','相互'], answer:0, why:'个人选择 — «личный выбор»' },
+      { q:'结婚以后，两个人要为自己的婚姻<em>___</em>。', speak:'结婚以后，两个人要为自己的婚姻负责。', ru:'«В браке оба отвечают за свой выбор»', options:['负责','干涉','妥协','担心'], answer:0, why:'负责 — «нести ответственность»' },
+      { q:'遇到分歧时，双方最好互相<em>___</em>。', speak:'遇到分歧时，双方最好互相妥协。', ru:'«При разногласиях сторонам стоит пойти на компромисс»', options:['妥协','冲突','信任','担心'], answer:0, why:'妥协 — «компромисс»' },
+      { q:'有什么问题，我们要和父母好好<em>___</em>。', speak:'有什么问题，我们要和父母好好沟通。', ru:'«По любым вопросам нужно спокойно говорить с родителями»', options:['沟通','冲突','反对','承受'], answer:0, why:'沟通 — «общаться, выстраивать диалог»' }
+    ]}
+  ]
+}
+};
+</script>
+<script>
+/* ============ TTS ============ */
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN';
+  u.rate = 0.85;
+  speechSynthesis.speak(u);
+}
+function speakBtn(text, label) {
+  const b = document.createElement('button');
+  b.className = 'speak-btn';
+  b.type = 'button';
+  b.title = 'Прослушать произношение';
+  b.setAttribute('aria-label', label || 'Прослушать');
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+  b.addEventListener('click', () => speak(text));
+  return b;
+}
+
+/* ============ storage ============ */
+const store = {
+  key: 'cnExScores',
+  get() { try { return JSON.parse(localStorage.getItem(this.key)) || {}; } catch (e) { return {}; } },
+  set(id, score) {
+    const s = this.get();
+    if (!s[id] || score > s[id]) { s[id] = score; localStorage.setItem(this.key, JSON.stringify(s)); }
+  }
+};
+
+/* ============ render lesson panels ============ */
+const main = document.getElementById('main');
+
+function renderVocab(items) {
+  const d = document.createElement('details');
+  d.className = 'vocab';
+  const sum = document.createElement('summary');
+  sum.textContent = '📖  Словарь урока · 生词表';
+  d.appendChild(sum);
+  const grid = document.createElement('div');
+  grid.className = 'vocab-grid';
+  items.forEach(([zh, py, ru]) => {
+    const it = document.createElement('div');
+    it.className = 'vocab-item';
+    it.innerHTML = `<span class="zh-w">${zh}</span><span class="py">${py}</span><span class="ru-w">${ru}</span>`;
+    it.appendChild(speakBtn(zh, 'Прослушать: ' + zh));
+    grid.appendChild(it);
+  });
+  d.appendChild(grid);
+  return d;
+}
+
+function renderPanel(key) {
+  const L = LESSONS[key];
+  const sec = document.createElement('section');
+  sec.className = 'panel';
+  sec.id = 'panel-' + key;
+  sec.setAttribute('role', 'tabpanel');
+
+  const hero = document.createElement('div');
+  hero.className = 'lesson-hero';
+  hero.innerHTML = `
+    <span class="hsk-pill">${L.hero.hsk}</span>
+    <h2 class="zh-display">${L.hero.zh}</h2>
+    <div class="pinyin">${L.hero.py}</div>
+    <p class="ru">${L.hero.ru}</p>`;
+  const heroHead = hero.querySelector('h2');
+  heroHead.addEventListener('click', () => speak(L.hero.zh));
+  heroHead.style.cursor = 'pointer';
+  heroHead.title = 'Нажми, чтобы прослушать';
+  sec.appendChild(hero);
+
+  sec.appendChild(renderVocab(L.vocab));
+
+  L.exercises.forEach((ex, i) => {
+    sec.appendChild(renderExercise(ex, i + 1));
+  });
+  return sec;
+}
+
+/* ============ exercise engine ============ */
+function renderExercise(ex, num) {
+  const card = document.createElement('article');
+  card.className = 'ex-card';
+  card.dataset.exid = ex.id;
+
+  const best = store.get()[ex.id];
+  card.innerHTML = `
+    <div class="ex-head">
+      <div class="ex-num">${num}</div>
+      <div><h3>${ex.title}</h3><div class="sub">${ex.sub}</div></div>
+      <span class="best" data-best>${best ? 'Лучший: ' + best + '/' + ex.questions.length : ''}</span>
+    </div>
+    <div class="progress"><i data-bar></i></div>
+    <div data-body></div>`;
+
+  const state = { idx: 0, correct: 0 };
+  const body = card.querySelector('[data-body]');
+  const bar = card.querySelector('[data-bar]');
+  const total = ex.questions.length;
+
+  function updateBar() {
+    bar.style.width = ((state.idx) / total * 100) + '%';
+  }
+
+  function finish() {
+    store.set(ex.id, state.correct);
+    const pct = Math.round(state.correct / total * 100);
+    const msg = pct === 100 ? 'Идеально! Отличная работа 🎉' :
+                pct >= 70 ? 'Очень хорошо! Ещё чуть-чуть до идеала.' :
+                pct >= 50 ? 'Неплохо. Повтори словарь и попробуй снова.' :
+                'Сложно? Открой словарь урока, послушай слова и возвращайся.';
+    body.innerHTML = `<div class="result">
+        <div class="score">${state.correct} / ${total}</div>
+        <div class="msg">${msg}</div>
+      </div>
+      <div class="actions" style="justify-content:center">
+        <button class="btn sage" data-restart>Заново</button>
+      </div>`;
+    bar.style.width = '100%';
+    const bestEl = card.querySelector('[data-best]');
+    bestEl.textContent = 'Лучший: ' + Math.max(best || 0, state.correct) + '/' + total;
+    body.querySelector('[data-restart]').addEventListener('click', () => {
+      state.idx = 0; state.correct = 0; updateBar(); next();
+    });
+  }
+
+  function next() {
+    if (state.idx >= total) { finish(); return; }
+    updateBar();
+    const q = ex.questions[state.idx];
+    body.innerHTML = '';
+    if (ex.type === 'mcq') renderMcq(q);
+    else renderOrder(q);
+    state.idx++;
+  }
+
+  function qHeader(q) {
+    const head = document.createElement('div');
+    head.className = 'q-head';
+    const wrapText = document.createElement('div');
+    wrapText.innerHTML = `
+      ${q.q ? `<div class="q-text">${q.q}</div>` : ''}
+      ${q.py ? `<div class="pinyin" style="color:var(--salmon);font-weight:700;font-size:15px">${q.py}</div>` : ''}
+      <div class="q-ru">${q.ru || ''}</div>`;
+    head.appendChild(wrapText);
+    if (q.speak) head.appendChild(speakBtn(q.speak));
+    return head;
+  }
+
+  function renderMcq(q) {
+    body.appendChild(qHeader(q));
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+    const opts = document.createElement('div');
+    opts.className = 'options';
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'btn';
+    nextBtn.textContent = state.idx === total - 1 ? 'Результат' : 'Дальше';
+    nextBtn.disabled = true;
+
+    let answered = false;
+    q.options.forEach((opt, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.type = 'button';
+      b.innerHTML = `<span class="zh">${opt}</span>`;
+      b.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        const ok = i === q.answer;
+        if (ok) { state.correct++; b.classList.add('correct'); }
+        else {
+          b.classList.add('wrong');
+          opts.children[q.answer].classList.add('correct');
+        }
+        [...opts.children].forEach(c => c.disabled = true);
+        fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+        fb.innerHTML = (ok ? '✓ Верно!' : '✗ Неверно.') + (q.why ? `<span class="why">${q.why}</span>` : '');
+        if (q.speak) speak(q.speak);
+        actions.appendChild(nextBtn);
+        nextBtn.disabled = false;
+      });
+      opts.appendChild(b);
+    });
+    nextBtn.addEventListener('click', next);
+    body.appendChild(opts);
+    body.appendChild(fb);
+    body.appendChild(actions);
+  }
+
+  function renderOrder(q) {
+    body.appendChild(qHeader(q));
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+
+    const slots = document.createElement('div');
+    slots.className = 'slots';
+    const ph = document.createElement('span');
+    ph.className = 'placeholder';
+    ph.textContent = 'Собери предложение здесь…';
+    slots.appendChild(ph);
+
+    const tiles = document.createElement('div');
+    tiles.className = 'tiles';
+
+    // shuffle tiles
+    const shuffled = q.tiles.map((t, i) => ({ t, i }));
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    const chosen = [];
+
+    function syncPlaceholder() { ph.style.display = chosen.length ? 'none' : ''; }
+
+    function makeTile(item, inSlot, slotIdx) {
+      const b = document.createElement('button');
+      b.className = 'tile' + (inSlot ? ' in-slot' : '');
+      b.type = 'button';
+      b.textContent = item.t;
+      b.addEventListener('click', () => {
+        if (inSlot) {
+          chosen.splice(slotIdx, 1);
+        } else {
+          if (chosen.length >= q.answer.length) return;
+          chosen.push(item);
+        }
+        renderTiles();
+      });
+      return b;
+    }
+
+    function renderTiles() {
+      slots.querySelectorAll('.tile').forEach(t => t.remove());
+      chosen.forEach((item, i) => slots.appendChild(makeTile(item, true, i)));
+      tiles.querySelectorAll('.tile').forEach(t => t.remove());
+      shuffled.filter(it => !chosen.includes(it)).forEach(item => tiles.appendChild(makeTile(item, false)));
+      checkBtn.disabled = chosen.length !== q.answer.length;
+      syncPlaceholder();
+    }
+
+    shuffled.forEach(item => tiles.appendChild(makeTile(item, false)));
+
+    const checkBtn = document.createElement('button');
+    checkBtn.className = 'btn sage';
+    checkBtn.textContent = 'Проверить';
+    checkBtn.disabled = true;
+
+    const skipBtn = document.createElement('button');
+    skipBtn.className = 'btn ghost';
+    skipBtn.textContent = 'Пропустить';
+
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+    actions.appendChild(checkBtn);
+    actions.appendChild(skipBtn);
+
+    let done = false;
+    function advance() { next(); }
+
+    checkBtn.addEventListener('click', () => {
+      if (done) return;
+      done = true;
+      const userAns = chosen.map(c => c.t).join(' ');
+      const right = q.answer.join(' ');
+      if (userAns === right) {
+        state.correct++;
+        fb.className = 'feedback ok';
+        fb.innerHTML = '✓ Верно!';
+      } else {
+        fb.className = 'feedback bad';
+        fb.innerHTML = `✗ Неверно. Правильный ответ: <span class="zh" style="font-family:'ZCOOL KuaiLe','PingFang SC',sans-serif">${q.answer.join(' ')}</span>`;
+      }
+      if (q.speak) speak(q.speak);
+      checkBtn.style.display = 'none';
+      skipBtn.textContent = state.idx === total - 1 ? 'Результат' : 'Дальше';
+      skipBtn.className = 'btn';
+      skipBtn.onclick = advance;
+    });
+
+    skipBtn.addEventListener('click', () => { if (!done) advance(); });
+
+    body.appendChild(slots);
+    body.appendChild(tiles);
+    body.appendChild(fb);
+    body.appendChild(actions);
+  }
+
+  next();
+  return card;
+}
+
+/* ============ init ============ */
+Object.keys(LESSONS).forEach(key => main.appendChild(renderPanel(key)));
+
+const tabBtns = document.querySelectorAll('.tab-btn');
+function activate(key) {
+  tabBtns.forEach(b => {
+    const on = b.dataset.tab === key;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on);
+  });
+  document.querySelectorAll('.panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'panel-' + key);
+  });
+}
+tabBtns.forEach(b => b.addEventListener('click', () => activate(b.dataset.tab)));
+
+// restore last open tab (default: first)
+const lastTab = localStorage.getItem('cnExTab');
+activate(lastTab && LESSONS[lastTab] ? lastTab : 'hsk1');
+tabBtns.forEach(b => b.addEventListener('click', () => localStorage.setItem('cnExTab', b.dataset.tab)));
+
+</script>
+</body>
+</html>
